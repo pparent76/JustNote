@@ -12,6 +12,8 @@ Rectangle {
     property var content
     property var rowid
     property Item parentToast
+    property bool expanded: false
+    property real maxTextHeight: units.gu(20)
 
     signal editRequested(int noteID, string text)
     
@@ -43,24 +45,52 @@ Rectangle {
         }
     }
 
-        TextArea {
+        Item{
             id: text2
             anchors.left: parent.left
             anchors.right: parent.right
-            anchors.bottom: lowrect.top
+            anchors.bottom: moreButton.top
             anchors.rightMargin:  units.gu(0.5)
             anchors.leftMargin:  units.gu(0.5)
             anchors.bottomMargin:  units.gu(1)
-            text: content
-            font.pixelSize: 15
-            font.italic: true
-            readOnly: true
-            wrapMode: TextEdit.Wrap
-            color: "#222222"
-            background: Rectangle { color: "transparent" }
-            width: parent.width
+            height: mainRect.expanded
+            ? text2inner.implicitHeight
+            : Math.min(text2inner.implicitHeight,
+                       mainRect.maxTextHeight)
+            clip: true
+
+            TextArea {
+                id: text2inner
+                text: content
+                font.pixelSize: 15
+                font.italic: true
+                readOnly: true
+                wrapMode: TextEdit.Wrap
+                color: "#222222"
+                background: Rectangle { color: "transparent" }
+                width: parent.width
+            }
         }
 
+            Text {
+                id: moreButton
+                anchors.bottom: lowrect.top
+                anchors.horizontalCenter: parent.horizontalCenter
+
+                visible: text2inner.implicitHeight > mainRect.maxTextHeight
+                height: visible ? units.gu(4) : 0
+
+                text: mainRect.expanded ? "Show less..." : "Show more..."
+                font.underline: true
+                font.pixelSize: 13
+                color: "#6d6d6d"
+                verticalAlignment: Text.AlignVCenter
+
+                MouseArea {
+                    anchors.fill: parent
+                    onClicked: mainRect.expanded = !mainRect.expanded
+                }
+            }
                 Rectangle {
                     color:"#ffdd33"
                     height:units.gu(4.76)
@@ -145,7 +175,7 @@ Rectangle {
                     }
                     }
                     
-         height: text1.implicitHeight+text2.implicitHeight+lowrect.height + units.gu(2.5)
+         height: text1.implicitHeight+text2.height+moreButton.height+lowrect.height + units.gu(2.5)
          
          
     //Dummy textedit to me able to copy to ClipBoard
