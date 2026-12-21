@@ -10,6 +10,7 @@ UBC.Page {
         id: mainPage
         property int currentNoteId: -1  // -1 = pas de note active
         property bool disableCommit: false
+        property int maxNoteSize: 10000
             
         function prepareNewNote() {
         currentNoteId = -1
@@ -59,6 +60,14 @@ UBC.Page {
             onTextChanged: {
                 changed=true;
                 statusIcon.color= "orange"
+
+                //Set a maximum size for note
+                if ( text.length > mainPage.maxNoteSize )
+                {
+                    text=text.substring(0, mainPage.maxNoteSize );
+                    cursorPosition = text.length;
+                }
+
                 if ( disableCommit != true )
                 {
                 var db = LocalStorage.openDatabaseSync("NotesDB", "1.0", "Notes DB", 10000)
