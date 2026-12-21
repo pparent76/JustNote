@@ -54,14 +54,17 @@ Rectangle {
             anchors.leftMargin:  units.gu(0.5)
             anchors.bottomMargin:  units.gu(1)
             height: mainRect.expanded
-            ? text2inner.implicitHeight
-            : Math.min(text2inner.implicitHeight,
+            ? text2inner.requiredTextHeight
+            : Math.min(text2inner.requiredTextHeight,
                        mainRect.maxTextHeight)
             clip: true
 
             TextArea {
                 id: text2inner
+                property real requiredTextHeight: contentHeight + topPadding + bottomPadding
+                height: requiredTextHeight
                 text: content
+                anchors.top: parent.top
                 font.pixelSize: 15
                 font.italic: true
                 readOnly: true
@@ -77,7 +80,7 @@ Rectangle {
                 anchors.bottom: lowrect.top
                 anchors.horizontalCenter: parent.horizontalCenter
 
-                visible: text2inner.implicitHeight > mainRect.maxTextHeight
+                visible: text2inner.requiredTextHeight > mainRect.maxTextHeight
                 height: visible ? units.gu(4) : 0
 
                 text: mainRect.expanded ? "Show less..." : "Show more..."
@@ -118,7 +121,7 @@ Rectangle {
                                 height: units.gu(2.5)
                             }
                             onClicked: {                
-                                textEdit.text  = text2.text
+                                textEdit.text  = text2inner.text
                                 textEdit.selectAll()
                                 textEdit.copy()
                                 toast.show("Note copied to clipboard!","select","grey","#d9fdd3") 
@@ -149,7 +152,7 @@ Rectangle {
                                 height: units.gu(2.5)
                             }
                          onClicked: {
-                                mainRect.editRequested(rowid,text2.text)
+                                mainRect.editRequested(rowid,text2inner.text)
                           }
                           background: none;
                         }
@@ -164,9 +167,9 @@ Rectangle {
                                 var db = LocalStorage.openDatabaseSync("NotesDB", "1.0", "Notes DB", 10000)
                                 db.transaction(function(tx) {
                                     var now = new Date().toLocaleString()
-                                    tx.executeSql("INSERT INTO notes(date, content) VALUES (?, ?)", [now, text2.text])
+                                    tx.executeSql("INSERT INTO notes(date, content) VALUES (?, ?)", [now, text2inner.text])
                                     var res = tx.executeSql("SELECT last_insert_rowid() AS id")
-                                    mainRect.editRequested( res.rows.item(0).id , text2.text )
+                                    mainRect.editRequested( res.rows.item(0).id , text2inner.text )
                                 })
                                 loadNotes()
                             }

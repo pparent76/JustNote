@@ -31,6 +31,7 @@ UBC.Page {
         function loadNote(noteID, text) {
            currentNoteId =  noteID
            noteInput.text = text
+           noteInput.cursorPosition = noteInput.text.length;
         }
         // --- Base de données ---
         Component.onCompleted: {
