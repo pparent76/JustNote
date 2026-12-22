@@ -1,7 +1,7 @@
 import QtQuick.LocalStorage 2.0
-import Ubuntu.Components 1.3 as UBC
+import Lomiri.Components 1.3 as UBC
 import QtQuick.Window 2.8
-import Ubuntu.Content 1.3
+import Lomiri.Content 1.3
 import QtQuick 2.9
 import QtQuick.Controls 2.9
 
@@ -102,7 +102,7 @@ UBC.Page {
             height: units.gu(4.75)
             width: parent.width
             color: "#333"
-            anchors.bottomMargin:  UbuntuApplication.inputMethod.visible ? UbuntuApplication.inputMethod.keyboardRectangle.height/(units.gridUnit / 8) : 0            
+            anchors.bottomMargin:  LomiriApplication.inputMethod.visible ? LomiriApplication.inputMethod.keyboardRectangle.height/(units.gridUnit / 8) : 0            
             anchors.bottom: parent.bottom
             anchors.left: parent.left
             anchors.right: parent.right
@@ -192,9 +192,9 @@ UBC.Page {
                     
         Timer {
         id: myTimer
-        interval: 1000        // 1000 ms = 1 seconde
-        running: true         // démarre automatiquement
-        repeat: true          // boucle indéfiniment
+        interval: 1000        
+        running: true        
+        repeat: true
 
         onTriggered: {
             var db = LocalStorage.openDatabaseSync("NotesDB", "1.0", "Notes DB", 10000);

@@ -1,7 +1,7 @@
 // Toast.qml
 import QtQuick 2.9
 import QtQuick.Controls 2.9
-import Ubuntu.Components 1.3 as UBC
+import Lomiri.Components 1.3 as UBC
 
 Rectangle {
     id: root
