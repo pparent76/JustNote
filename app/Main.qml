@@ -11,7 +11,6 @@ UBC.MainView {
     visible: true
     property bool newNoteOnCommit: true
 
-    // --- PAGE PRINCIPALE ---
     HistoryPage {
         id: historyPage
         

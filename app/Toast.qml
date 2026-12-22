@@ -1,4 +1,3 @@
-// Toast.qml
 import QtQuick 2.9
 import QtQuick.Controls 2.9
 import Lomiri.Components 1.3 as UBC
@@ -11,7 +10,6 @@ Rectangle {
     opacity: 0
     visible: false
 
-    // Ces anchors dépendront du parent (définis dans le parent si besoin)
     anchors.bottom: parent ? parent.bottom : undefined
     anchors.right:  parent ? parent.right : undefined
     anchors.rightMargin: units.gu(2) 
@@ -58,7 +56,6 @@ Rectangle {
         }
     }
 
-    // === Méthode publique ===
     function show(msg,iconname,color,backgroundcolor) {
         toastText.text = msg
         root.visible = true

@@ -5,10 +5,9 @@ import Lomiri.Content 1.3
 import QtQuick 2.9
 import QtQuick.Controls 2.9
 
-// --- PAGE PRINCIPALE ---
 UBC.Page {
         id: mainPage
-        property int currentNoteId: -1  // -1 = pas de note active
+        property int currentNoteId: -1 
         property bool disableCommit: false
         property int maxNoteSize: 10000
             
@@ -33,7 +32,7 @@ UBC.Page {
            noteInput.text = text
            noteInput.cursorPosition = noteInput.text.length;
         }
-        // --- Base de données ---
+
         Component.onCompleted: {
             initDb()
             focusNote()
@@ -96,7 +95,7 @@ UBC.Page {
             }
             }
         }
-        // --- BARRE D’ACTIONS EN BAS ---
+        // Status and action bar at the botom
         Rectangle {
             id: bottomBar
             height: units.gu(4.75)
@@ -108,15 +107,14 @@ UBC.Page {
             anchors.right: parent.right
             z: 200
 
-            // --- BOUTON AJOUTER ---
             Button {
                 id: addButton
                 anchors.left: parent.left
                 anchors.leftMargin: 10
                 anchors.verticalCenter: parent.verticalCenter
                 
-                background: null      // ← enlève tout le fond
-                padding: 0            // ← enlève les marges internes
+                background: null      
+                padding: 0 
 
                 contentItem: UBC.Icon {
                 name: "note-new"
@@ -148,7 +146,6 @@ UBC.Page {
                 }
             }
 
-            // --- BOUTON SUPPRIMER ---
             Button {
                 id: deleteButton
                 anchors.left: addButton.right
@@ -176,8 +173,7 @@ UBC.Page {
                     }
                 }
             }
-
-            // --- icone statut sauvegarde ---
+            //Status icon (green/red/orange): inform about the status 
                 UBC.Icon { 
                 id: statusIcon
                 name: "drive-harddisk-symbolic" 
