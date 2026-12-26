@@ -37,6 +37,7 @@ Item {
          anchors.left: parent.left
          anchors.bottom: parent.bottom
          anchors.leftMargin: units.gu(0.2) 
+         color: "#FAFAF9"
          text: "first"  
          onClicked: {
          currentPage = 0;
@@ -48,6 +49,7 @@ Item {
          anchors.bottom: parent.bottom
          anchors.leftMargin: units.gu(0.2)          
          text: "←"  
+         color: "#F5F5F4"
          onClicked: {
          if (currentPage > 0)
             currentPage = currentPage - 1;
@@ -58,6 +60,7 @@ Item {
          anchors.bottom: parent.bottom
          anchors.horizontalCenter: parent.horizontalCenter
          text: (historyPage.currentPage + 1) + "/" + Math.ceil(currentNotesNumber/maxNotesPerPage) ;
+         color: "#E7E5E4"
         }
         UBC.Button{
          id: rightButton
@@ -65,6 +68,7 @@ Item {
          anchors.right: lastButton.left
          anchors.rightMargin: units.gu(0.2)          
          text: "→"  
+         color: "#F5F5F4"
          onClicked: {
          if ( currentPage + 1 < Math.ceil(currentNotesNumber/maxNotesPerPage) )
             currentPage = currentPage + 1;
@@ -77,6 +81,7 @@ Item {
          anchors.right: parent.right
          anchors.rightMargin: units.gu(0.2)               
          text: "last"  
+         color: "#FAFAF9"
          onClicked: {
          currentPage = Math.ceil(currentNotesNumber/maxNotesPerPage) - 1;
          loadNotes( currentPage );
